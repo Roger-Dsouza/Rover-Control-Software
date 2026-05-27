@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Pi</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+        <script src="{{url_for('static',filename='function.js')}}" defer></script>
+    </head>
+
+    <body>
+        <h1>Live Camera Feed</h1>
+        <div class="camera-container">
+            <img class="main-display" src="http://localhost:5000/video_feed" >
+        </div>
+
+        <div class="rover_controls">
+            <button id ="forward">v</button>
+            <button id="backward">v</button>
+            <button id ="left">v</button>
+            <button id="right">v</button>
+            <button id="take_image">O</button>
+
+            <div class="website_control">      
+             <input type="checkbox" id="consent" name="consent" checked>
+            <label for="consent">Website Control</label>
+            </div>
+            
+        </div>
+
+
+    <div class="images">
+        <h1>Images</h1>
+        {% for image in list %}
+        <img class="'preview" src="{{url_for('static',filename='uploads/'+image)}}" onclick="openDialog(this.src)">
+        {% endfor %}
+
+    </div>
+    <div class="qr_data">
+        <h1>QR Output</h1>
+    </div>
+
+    <dialog id="snapshot-dialog">
+        <form method="dialog">
+            <button>X</button>
+        </form>
+
+        <img id="modal-img" src="" alt="snapshot">
+
+    </dialog>
+
+
+        
+
+
+
+    </body>
+
+
+</html>

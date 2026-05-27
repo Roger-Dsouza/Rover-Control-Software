@@ -1,0 +1,161 @@
+/*The main body of the main.html document.*/
+body{
+    display:grid;
+    
+    grid-template-rows: auto auto 500px;
+    grid-template-columns:1fr 1fr 1fr;
+    grid-template-areas:
+        "header header header"
+        "camera camera camera"
+        "images qr-data controls";
+    min-height:100vh;
+    padding:20px;
+    align-items:start;
+    gap:10px;
+    
+
+    
+
+
+}
+/*Sections which can have further use to store data about location and rover.*/
+.geo-data {
+    grid-area: geo-data;
+    
+}
+
+.rover-view {
+    grid-area: rover;
+    
+}
+
+/*Title Style*/
+h1{
+    text-align:center;
+    grid-area:header;
+    margin:0;
+    padding:0;
+}
+
+/*Button's Console Style.*/
+.rover_controls{
+    
+    grid-area:controls;
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr 1fr;
+    grid-template-rows:1fr 1fr 1fr 1fr;
+    grid-gap:10px;
+    justify-self:right;
+    align-self:right;
+    width: fit-content;
+
+}
+.rover_controls button{
+    width:5em;
+    height:5em;
+
+}
+
+.rover_controls #forward{
+    grid-column-start:2;
+    grid-row-start:1;
+}
+.rover_controls #backward{
+    grid-column-start:2;
+    grid-row-start:3;
+}
+.rover_controls #take_image{
+    grid-column-start:2;
+    grid-row-start:2;
+}
+.rover_controls #left{
+    grid-column-start:1;
+    grid-row-start:2;
+}
+.rover_controls #right{
+    grid-column-start:3;
+    grid-row-start:2;
+}
+
+
+
+#right{
+    transform:rotate(-90deg);
+}
+#left{
+    transform:rotate(90deg);
+}
+#forward{
+    transform:rotate(180deg);
+}
+
+
+/*This controls whether website has permission to alter the rover.*/
+.website_control{
+    margin-top:30px;
+    grid-column-start:1;
+    grid-column-end:3;
+    grid-row-start:4;
+    justify-self:end;
+    align-self:bottom;
+}
+
+
+/*This controls the div containing the camera stream and stream itself.*/
+.camera-container{
+    
+    height:auto;
+    margin-top:0;
+    padding-top:0;
+    grid-area:camera;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    
+}
+.camera-container img{
+    margin-top:0;
+    padding-top:0;
+    max-width:100%;
+    height:auto;
+    object-fit:contain;
+}
+
+
+.qr_data {
+    height:100%;
+    border:2px solid black;
+    grid-area:qr-data;
+    gap:10px;
+    align-items:center;
+
+}
+
+
+
+
+.main-display{
+    width:750px;
+    height:auto;
+}
+
+.images{
+    height:100%;
+    border:2px solid black;
+    grid-area:images;
+    align-items:left;
+    justify-content:left;
+    overflow-y:auto;
+    overflow-x:hidden;
+    min-width:0;
+    min-height:0;
+}
+
+.images img{
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+    display:block;
+
+}
+

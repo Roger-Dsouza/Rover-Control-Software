@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Images</title>
+    </head>
+
+    <body>
+        <h1>Images</h1>
+        {% for link in image_links %}
+        <img src="{{url_for('static',filename='uploads/'+link)}}">
+        {% endfor %}
+
+
+        <dialog id="snapshot-dialog">
+        <img id="modal-img" src="" alt="snapshot">
+            <form method="dialog">
+                <button>X</button>
+            </form>
+    </dialog>
+
+
+
+    </body>
+
+</html>
